@@ -21,7 +21,7 @@ A portable Agent Skill (plain `SKILL.md` + Python standard-library scripts) that
 ### 方式一：自动安装
 
 ```bash
-git clone https://github.com/<your-name>/chat-emotion-timeline.git
+git clone https://github.com/new-bb/chat-emotion-timeline.git
 python chat-emotion-timeline/scripts/install.py
 ```
 
