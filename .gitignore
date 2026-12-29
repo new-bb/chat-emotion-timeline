@@ -1,0 +1,12 @@
+# local chat data and generated reports — never publish these
+*.txt
+msgs.json
+stats*.json
+periods.json
+content.json
+*.html
+!docs/**/*.html
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
