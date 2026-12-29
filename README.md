@@ -63,6 +63,24 @@ python scripts/install.py --dry-run                 # 只看会装到哪
 - 只接受对话的：把 `SKILL.md` 全文贴给助手，并让它按里面的工作流执行。
 - 也可以把仓库直接作为工作目录，让助手读 `SKILL.md` 后调用 `scripts/` 下的脚本。
 
+## 从微信直接导出（Windows · 可选）
+
+微信官方没有「导出成 txt」的功能，只有加密备份。本技能提供一个可选适配层 `scripts/wechat_export.py`：按需把 MIT 协议的开源后端 [`zmairc/wechat-chat-export`](https://github.com/zmairc/wechat-chat-export) 克隆到本机用户目录（**不随本仓库分发**），导出后自动转成技能使用的 `msgs.json` 与规范 txt。
+
+```bash
+python scripts/wechat_export.py --setup          # 克隆后端到 ~/.chat-emotion-timeline/vendor/
+python scripts/wechat_export.py --list           # 列出会话与消息条数
+python scripts/wechat_export.py --friend "张三" --out D:/chat_export/zhangsan --no-media
+python scripts/analyze.py D:/chat_export/zhangsan/msgs.json --out stats.json
+```
+
+- 需要 Windows 10/11、**微信 4.x 保持运行并登录**（4.1 之后数据库密钥只在进程内存里）、Python 3.10+、git
+- 已用其他工具导出的 `chat.csv` 可用 `--convert` 直接转换
+- 导出目录含明文聊天记录，后端 `work/` 含密钥缓存（DPAPI 加密）；**用完请删除，不要提交到 Git**
+- 只能导出**你自己登录的账号**；第三方导出工具处于平台规则灰色地带（PyWxDump 已被下架），是否使用请自行评估
+
+详细说明、转换规则与备选工具见 [`references/wechat-export.md`](references/wechat-export.md)。
+
 ## 使用
 
 把导出的 txt 交给助手，说“用 chat-emotion-timeline 分析这份聊天记录”。流程是固定的：
@@ -91,9 +109,11 @@ python scripts/build_report.py content.json stats.json --out report.html
 | `scripts/verify_quotes.py` | 每条引用回原文核对，抓拼接、漏字、说话人错位 |
 | `scripts/build_report.py` | `content.json` + `stats.json` → 自包含 HTML（内联 CSS / SVG） |
 | `scripts/install.py` | 把技能复制到一个或多个 harness 的 skills 目录 |
+| `scripts/wechat_export.py` | 可选：从微信 4.x 导出聊天并转为 `msgs.json`（依赖本地克隆的 MIT 后端） |
 | `references/playbook.md` | 分析框架：阶段划分、五个维度、四个假设、10 个常见误读 |
 | `references/report-schema.md` | `content.json` 块结构说明 |
 | `references/export-formats.md` | 导出格式、占位符、解析排错 |
+| `references/wechat-export.md` | 从微信直接导出：用法、转换规则、合规与隐私 |
 | `docs/demo-report.html` | 虚构数据的示例报告（版式演示） |
 | `docs/preview.png` | README 预览图 |
 

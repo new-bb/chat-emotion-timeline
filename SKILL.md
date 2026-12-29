@@ -12,6 +12,19 @@ Convert a raw chat export into a defensible emotional timeline report: parse →
 
 ## Workflow
 
+### 0. Get an export (only if the user has none)
+
+If the user only has WeChat on Windows (4.x) and no txt yet, run the optional exporter wrapper. It clones a MIT-licensed backend into the user's home directory (outside this repo), exports one contact, and converts the result into `msgs.json` + canonical txt:
+
+```bash
+python scripts/wechat_export.py --setup
+python scripts/wechat_export.py --list
+python scripts/wechat_export.py --friend "<remark or nickname>" --out <dir> --no-media
+python scripts/analyze.py <dir>/msgs.json --out stats.json
+```
+
+WeChat must be running and logged in (the DB key lives in process memory). Only export the account owner's own data, on their own machine; never upload the export directory. See `references/wechat-export.md` for limits, alternatives, and privacy notes. Skip this step if the user already provides a txt/csv/json export.
+
 ### 1. Inspect and parse
 
 Read the first 30 lines of the export to confirm layout, then run:
@@ -95,6 +108,7 @@ Open or attach the HTML for the user in whatever way the current environment sup
 - Never diagnose. If the log shows self-harm, abuse, or coercion, prioritize safety and point to local professional support; do not turn it into a scorecard.
 - Keep analysis local. Do not upload the chat log anywhere. Anonymize third parties (initials or role labels) in the report.
 - Do not fabricate a "she loves you" or "she never cared" verdict to please the user. Report what the record supports, including ambiguity.
+- The optional WeChat exporter delegates to a third-party MIT backend cloned outside this repo. Use it only on the account owner's own machine and data; warn the user that the export directory and the backend's `work/` folder contain plaintext messages and cached keys.
 
 ## Scripts
 
@@ -105,6 +119,7 @@ Open or attach the HTML for the user in whatever way the current environment sup
 | `scripts/show.py` | print a date window or keyword hits for close reading |
 | `scripts/verify_quotes.py` | verify every quote against the log |
 | `scripts/build_report.py` | `content.json` + `stats.json` → self-contained HTML |
+| `scripts/wechat_export.py` | optional: export a WeChat 4.x chat (Windows) via a local MIT backend and convert it to `msgs.json` |
 | `scripts/install.py` | copy the skill into one or more harness skill directories |
 
 All scripts use only the Python 3 standard library and make no network requests. Run them with `python3` (or `python` on Windows) from the skill directory, or with absolute paths.
@@ -114,3 +129,4 @@ All scripts use only the Python 3 standard library and make no network requests.
 - `references/playbook.md` — period design, five dimensions, hypothesis discipline, common misreads, report narrative structure.
 - `references/report-schema.md` — `content.json` block reference and worked example.
 - `references/export-formats.md` — supported layouts, placeholders, troubleshooting.
+- `references/wechat-export.md` — optional Windows WeChat 4.x export: setup, usage, conversion rules, legal/privacy caveats.
