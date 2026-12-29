@@ -14,6 +14,10 @@ A portable Agent Skill (plain `SKILL.md` + Python standard-library scripts) that
 
 它不做什么：不读心、不诊断、不替你做决定，也不替你编一个想要的答案。
 
+![报告示例](docs/preview.png)
+
+> 上图是用**虚构数据**生成的示例报告，版式与真实报告一致；完整示例见 [`docs/demo-report.html`](docs/demo-report.html)（所有姓名、日期、原话均为编造）。
+
 ## 安装
 
 技能目录是标准的 `SKILL.md` + `scripts/` + `references/`，与 harness 无关。
@@ -90,6 +94,8 @@ python scripts/build_report.py content.json stats.json --out report.html
 | `references/playbook.md` | 分析框架：阶段划分、五个维度、四个假设、10 个常见误读 |
 | `references/report-schema.md` | `content.json` 块结构说明 |
 | `references/export-formats.md` | 导出格式、占位符、解析排错 |
+| `docs/demo-report.html` | 虚构数据的示例报告（版式演示） |
+| `docs/preview.png` | README 预览图 |
 
 ## 报告长什么样
 
